@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ideeën — Kris</title>
+    <style>
+      :root {
+        --bg: #f4f6f5;
+        --surface: #ffffff;
+        --surface-2: #eef2f0;
+        --ink: #17211e;
+        --muted: #5c6b66;
+        --line: #d8e0dc;
+        --accent: #0e6e5c;
+        --accent-ink: #ffffff;
+        --accent-soft: #e2f0ec;
+        --amber: #b45309;
+        --amber-soft: #fdf0dd;
+        --danger: #b42318;
+        --danger-soft: #fdecea;
+        --pin: #b45309;
+        --shadow: 0 1px 2px rgba(23, 33, 30, .06), 0 8px 24px -18px rgba(23, 33, 30, .35);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101614;
+          --surface: #1a211e;
+          --surface-2: #222b27;
+          --ink: #edf3f0;
+          --muted: #a3b3ac;
+          --line: #2e3a35;
+          --accent: #35b598;
+          --accent-ink: #0b1512;
+          --accent-soft: #17332c;
+          --amber: #f0b269;
+          --amber-soft: #3a2a14;
+          --danger: #ff9d94;
+          --danger-soft: #3d1d1a;
+          --pin: #f0b269;
+          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -18px rgba(0,0,0,.7);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      header.top { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 6px; }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 6vw, 3rem);
+        line-height: 1.05; margin: 0; font-weight: 600; letter-spacing: -.01em;
+      }
+      .subtitle { color: var(--muted); margin: 8px 0 0; max-width: 34rem; }
+      .count { color: var(--muted); font-size: .92rem; margin: 14px 0 0; }
+
+      button, select, input, textarea { font: inherit; color: inherit; }
+      button {
+        min-height: 42px; padding: 9px 16px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface);
+        cursor: pointer; font-weight: 600; font-size: .95rem;
+      }
+      button:hover:not(:disabled) { border-color: var(--accent); }
+      button:disabled { opacity: .5; cursor: not-allowed; }
+      button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+        outline: 3px solid var(--accent); outline-offset: 2px;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .btn-danger { color: var(--danger); }
+      .btn-danger:hover:not(:disabled) { border-color: var(--danger); }
+      .btn-small { min-height: 38px; padding: 6px 13px; font-size: .9rem; }
+      .btn-quiet { border-color: transparent; color: var(--muted); }
+
+      .banner {
+        display: none; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        background: var(--amber-soft); border: 1px solid var(--amber);
+        border-radius: var(--radius); padding: 12px 16px; margin: 20px 0 0;
+      }
+      .banner.show { display: flex; }
+      .banner p { margin: 0; font-size: .95rem; flex: 1 1 260px; }
+      .banner .banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+      .controls { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 22px 0 8px; }
+      @media (min-width: 720px) { .controls { grid-template-columns: 2fr 1fr 1fr; } }
+      .field label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+      .field input, .field select, .field textarea {
+        width: 100%; min-height: 44px; padding: 10px 13px;
+        border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+      }
+      .field textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+      .field input:disabled, .field select:disabled, .field textarea:disabled { opacity: .55; }
+      .hint { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+
+      .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+      @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .card.archived { opacity: .72; }
+      .card .meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+      .tag {
+        font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+        padding: 3px 9px; border-radius: 999px;
+        background: var(--surface-2); color: var(--muted);
+      }
+      .tag.status { background: var(--accent-soft); color: var(--accent); }
+      .tag.pin { background: var(--amber-soft); color: var(--pin); }
+      .card h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.28rem; line-height: 1.25; margin: 0; font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .card .notes { margin: 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+      .card .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+      .card .date { font-size: .85rem; color: var(--muted); }
+      .card a.link { color: var(--accent); font-weight: 600; text-decoration: none; padding: 6px 2px; }
+      .card a.link:hover { text-decoration: underline; }
+      .card .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+      .empty {
+        margin-top: 18px; text-align: center; padding: 52px 22px;
+        border: 1.5px dashed var(--line); border-radius: var(--radius);
+        background: var(--surface);
+      }
+      .empty .mark { font-size: 2rem; line-height: 1; color: var(--accent); }
+      .empty h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; margin: 14px 0 6px; font-size: 1.4rem; }
+      .empty p { color: var(--muted); margin: 0 auto; max-width: 26rem; }
+
+      .beheer {
+        display: none; margin-top: 26px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .beheer.show { display: block; }
+      .beheer h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; margin: 0 0 8px; font-size: 1.45rem; }
+      .beheer h3 { font-size: 1.02rem; margin: 26px 0 10px; }
+      .beheer .uitleg { color: var(--muted); margin: 0 0 6px; max-width: 46rem; }
+      .beheer .uitleg strong { color: var(--ink); }
+      .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 720px) {
+        .form-grid { grid-template-columns: 1fr 1fr; }
+        .form-grid .wide { grid-column: 1 / -1; }
+      }
+      fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+      .field label.check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-weight: 600; font-size: 1rem; color: var(--ink); margin-bottom: 0; }
+      .check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
+      .form-error { display: none; color: var(--danger); background: var(--danger-soft); border-radius: 10px; padding: 10px 14px; margin: 14px 0 0; font-size: .95rem; }
+      .form-error.show { display: block; }
+      .editing-note { display: none; color: var(--amber); font-weight: 600; margin: 0 0 12px; }
+      .editing-note.show { display: block; }
+
+      .status {
+        display: none; border-radius: 10px; padding: 11px 14px; margin: 18px 0 0; font-size: .95rem;
+        background: var(--surface-2); color: var(--ink);
+      }
+      .status.show { display: block; }
+      .status.ok { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+      .status.error { background: var(--danger-soft); color: var(--danger); }
+
+      footer { margin-top: 40px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <div>
+          <h1>Ideeën</h1>
+          <p class="subtitle">Creatieve projecten en onderwijsposts van Kris — verzameld, uitgewerkt en bijgehouden.</p>
+          <p class="count" id="count"></p>
+        </div>
+        <button type="button" id="beheerToggle" aria-expanded="false" aria-controls="beheer">Beheer</button>
+      </header>
+
+      <div class="banner" id="draftBanner" role="status">
+        <p><strong>Niet-gepubliceerde wijzigingen.</strong> Ze staan alleen in deze browser en zijn nog niet naar GitHub gestuurd. Publiceer opnieuw, of ga terug naar de gepubliceerde versie.</p>
+        <div class="banner-actions">
+          <button type="button" id="retryBtn" class="btn-small btn-primary">Opnieuw publiceren</button>
+          <button type="button" id="revertBtn" class="btn-small">Terug naar gepubliceerde versie</button>
+        </div>
+      </div>
+
+      <section class="controls" aria-label="Zoeken en filteren">
+        <div class="field">
+          <label for="search">Zoeken</label>
+          <input id="search" type="search" placeholder="Zoek in titels en uitwerkingen…" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="filterCategory">Categorie</label>
+          <select id="filterCategory">
+            <option value="">Alle categorieën</option>
+            <option>Creatief project</option>
+            <option>Onderwijspost</option>
+            <option>Overig</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="">Alle statussen</option>
+            <option>Idee</option>
+            <option>In uitwerking</option>
+            <option>Klaar</option>
+            <option>Gearchiveerd</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="list" aria-live="polite"></section>
+
+      <section class="beheer" id="beheer" aria-label="Beheer">
+        <h2>Beheer</h2>
+        <p class="uitleg">
+          Voer hieronder een idee in en de pagina publiceert het <strong>automatisch naar GitHub</strong>:
+          ze haalt de actuele <code>ideas.json</code> op, past je wijziging toe en schrijft het bestand
+          terug. Daarna ziet iedereen het nieuwe idee op deze pagina. Je hoeft dus nooit zelf JSON te
+          wijzigen of een bestand te vervangen.
+        </p>
+        <p class="uitleg">
+          Daarvoor vul je één keer je GitHub-gegevens en een token in. Maak in GitHub een
+          <strong>fine-grained personal access token</strong> (Settings → Developer settings →
+          Personal access tokens → Fine-grained tokens) dat <strong>alleen toegang heeft tot deze ene
+          repo</strong>, met als enige permissie <strong>Contents: Read and write</strong>. De instellingen
+          en het token worden alleen in de localStorage van je eigen browser bewaard — nooit in de code
+          van deze pagina en nooit in <code>ideas.json</code>. Bezoekers zonder token zien alleen de
+          gepubliceerde ideeën en kunnen niets wijzigen.
+        </p>
+
+        <h3>GitHub-instellingen</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="sOwner">GitHub-gebruikersnaam (owner)</label>
+            <input id="sOwner" type="text" placeholder="bijv. aemulus1" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="sRepo">Repo-naam</label>
+            <input id="sRepo" type="text" placeholder="bijv. ideeen" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="sBranch">Branch</label>
+            <input id="sBranch" type="text" value="main" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="sPath">Pad naar het bestand</label>
+            <input id="sPath" type="text" value="ideas.json" autocomplete="off" />
+          </div>
+          <div class="field wide">
+            <label for="sToken">Fine-grained personal access token</label>
+            <input id="sToken" type="password" placeholder="github_pat_…" autocomplete="off" />
+            <p class="hint" id="settingsHint">Vul alle velden in om te kunnen publiceren. De instellingen worden automatisch bewaard in deze browser.</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="clearSettingsBtn" class="btn-small btn-quiet">Instellingen en token uit deze browser verwijderen</button>
+        </div>
+
+        <h3>Idee toevoegen of bewerken</h3>
+        <p class="editing-note" id="editingNote"></p>
+
+        <form id="ideaForm" novalidate>
+          <fieldset id="ideaFieldset">
+            <div class="form-grid">
+              <div class="field wide">
+                <label for="fTitle">Titel *</label>
+                <input id="fTitle" type="text" placeholder="Waar gaat het idee over?" autocomplete="off" />
+              </div>
+              <div class="field wide">
+                <label for="fNotes">Uitwerking</label>
+                <textarea id="fNotes" placeholder="Notities, invalshoek, volgende stap…"></textarea>
+              </div>
+              <div class="field">
+                <label for="fCategory">Categorie</label>
+                <select id="fCategory">
+                  <option>Creatief project</option>
+                  <option>Onderwijspost</option>
+                  <option>Overig</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fStatus">Status</label>
+                <select id="fStatus">
+                  <option>Idee</option>
+                  <option>In uitwerking</option>
+                  <option>Klaar</option>
+                  <option>Gearchiveerd</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fLink">Link (optioneel)</label>
+                <input id="fLink" type="url" placeholder="https://…" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="check" for="fPinned">
+                  <input id="fPinned" type="checkbox" aria-label="Vastpinnen bovenaan" />
+                  Vastpinnen bovenaan
+                </label>
+              </div>
+            </div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="saveBtn">Idee toevoegen en publiceren</button>
+              <button type="button" id="cancelEditBtn" hidden>Bewerken annuleren</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <p class="status" id="publishStatus" role="status" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button type="button" id="downloadBtn" class="btn-small btn-quiet">Download ideas.json (reserveoptie)</button>
+        </div>
+      </section>
+
+      <footer>
+        <p>Deze pagina leest de ideeën uit <code>ideas.json</code>. Iedereen mag kijken; alleen Kris voegt toe.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var CATEGORIES = ["Creatief project", "Onderwijspost", "Overig"];
+        var STATUSES = ["Idee", "In uitwerking", "Klaar", "Gearchiveerd"];
+        var DRAFT_KEY = "ideeenpagina-draft-v1";
+        var SETTINGS_KEY = "ideeenpagina-github-settings-v1";
+
+        var published = [];    // zoals geladen uit ideas.json
+        var ideas = [];        // wat nu getoond wordt
+        var pendingOps = [];   // wijzigingen die nog niet gepubliceerd zijn
+        var draftActive = false;
+        var beheerOn = false;
+        var editingId = null;
+        var confirmingDeleteId = null;
+        var publishing = false;
+        var derivedNote = false;
+
+        var listEl = document.getElementById("list");
+        var countEl = document.getElementById("count");
+        var searchEl = document.getElementById("search");
+        var filterCategoryEl = document.getElementById("filterCategory");
+        var filterStatusEl = document.getElementById("filterStatus");
+        var bannerEl = document.getElementById("draftBanner");
+        var retryBtn = document.getElementById("retryBtn");
+        var beheerEl = document.getElementById("beheer");
+        var beheerToggle = document.getElementById("beheerToggle");
+        var form = document.getElementById("ideaForm");
+        var ideaFieldset = document.getElementById("ideaFieldset");
+        var fTitle = document.getElementById("fTitle");
+        var fNotes = document.getElementById("fNotes");
+        var fCategory = document.getElementById("fCategory");
+        var fStatus = document.getElementById("fStatus");
+        var fLink = document.getElementById("fLink");
+        var fPinned = document.getElementById("fPinned");
+        var saveBtn = document.getElementById("saveBtn");
+        var cancelEditBtn = document.getElementById("cancelEditBtn");
+        var editingNote = document.getElementById("editingNote");
+        var formError = document.getElementById("formError");
+        var statusEl = document.getElementById("publishStatus");
+        var sOwner = document.getElementById("sOwner");
+        var sRepo = document.getElementById("sRepo");
+        var sBranch = document.getElementById("sBranch");
+        var sPath = document.getElementById("sPath");
+        var sToken = document.getElementById("sToken");
+        var settingsHint = document.getElementById("settingsHint");
+
+        /* ---------- gegevens opschonen ---------- */
+
+        function cleanLink(value) {
+          if (typeof value !== "string") return "";
+          var v = value.trim();
+          if (!v) return "";
+          if (/^www\./i.test(v)) v = "https://" + v;
+          try {
+            var u = new URL(v);
+            if (u.protocol === "http:" || u.protocol === "https:") return u.href;
+          } catch (e) { /* ongeldige link */ }
+          return "";
+        }
+
+        function normalize(raw) {
+          if (!Array.isArray(raw)) return [];
+          var out = [];
+          raw.forEach(function (item, i) {
+            if (!item || typeof item !== "object") return;
+            var title = typeof item.title === "string" ? item.title.trim() : "";
+            if (!title) return;
+            out.push({
+              id: typeof item.id === "string" && item.id ? item.id : "idee-" + (i + 1),
+              title: title,
+              notes: typeof item.notes === "string" ? item.notes : "",
+              category: CATEGORIES.indexOf(item.category) >= 0 ? item.category : "Overig",
+              status: STATUSES.indexOf(item.status) >= 0 ? item.status : "Idee",
+              link: cleanLink(item.link),
+              pinned: item.pinned === true,
+              created: typeof item.created === "string" ? item.created : ""
+            });
+          });
+          return out;
+        }
+
+        function sorted(list) {
+          return list.slice().sort(function (a, b) {
+            if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+            if (a.created !== b.created) return a.created < b.created ? 1 : -1;
+            return a.title.localeCompare(b.title, "nl");
+          });
+        }
+
+        function formatDate(iso) {
+          if (!iso) return "";
+          var d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso);
+          if (isNaN(d.getTime())) return "";
+          try {
+            return d.toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" });
+          } catch (e) {
+            return iso;
+          }
+        }
+
+        function el(tag, className, text) {
+          var node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text != null) node.textContent = text;
+          return node;
+        }
+
+        /* ---------- instellingen (alleen in deze browser) ---------- */
+
+        function settings() {
+          return {
+            owner: sOwner.value.trim(),
+            repo: sRepo.value.trim(),
+            branch: sBranch.value.trim() || "main",
+            path: sPath.value.trim() || "ideas.json",
+            token: sToken.value.trim()
+          };
+        }
+
+        function isConfigured() {
+          var s = settings();
+          return !!(s.owner && s.repo && s.branch && s.path && s.token);
+        }
+
+        function saveSettings() {
+          try {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings()));
+          } catch (e) { /* opslag niet beschikbaar */ }
+        }
+
+        function deriveFromUrl() {
+          // gebruikersnaam.github.io/repo/ -> owner + repo
+          var host = window.location.hostname || "";
+          var suffix = ".github.io";
+          if (host.length <= suffix.length || host.slice(-suffix.length) !== suffix) return null;
+          var owner = host.slice(0, -suffix.length);
+          var parts = window.location.pathname.split("/").filter(function (p) { return p; });
+          var repo = "";
+          if (parts.length && !/\.html?$/i.test(parts[0])) {
+            repo = decodeURIComponent(parts[0]);
+          } else {
+            repo = host; // gebruikerssite: repo heet gebruikersnaam.github.io
+          }
+          return { owner: owner, repo: repo };
+        }
+
+        function loadSettings() {
+          var saved = null;
+          try {
+            var raw = localStorage.getItem(SETTINGS_KEY);
+            if (raw) saved = JSON.parse(raw);
+          } catch (e) { saved = null; }
+
+          if (saved && typeof saved === "object") {
+            sOwner.value = saved.owner || "";
+            sRepo.value = saved.repo || "";
+            sBranch.value = saved.branch || "main";
+            sPath.value = saved.path || "ideas.json";
+            sToken.value = saved.token || "";
+          } else {
+            var derived = deriveFromUrl();
+            if (derived) {
+              sOwner.value = derived.owner;
+              sRepo.value = derived.repo;
+              derivedNote = true;
+            }
+          }
+          updateConfigUI();
+        }
+
+        function updateConfigUI() {
+          var configured = isConfigured();
+          ideaFieldset.disabled = !configured || publishing;
+          retryBtn.disabled = !configured || publishing;
+          if (configured) {
+            settingsHint.textContent = "Klaar om te publiceren. Instellingen en token staan alleen in deze browser.";
+          } else if (derivedNote && sOwner.value && sRepo.value) {
+            settingsHint.textContent = "Owner en repo zijn afgeleid van de github.io-URL — controleer ze even en plak je token erbij om te kunnen publiceren.";
+          } else {
+            settingsHint.textContent = "Vul alle velden in om te kunnen publiceren. De instellingen worden automatisch bewaard in deze browser.";
+          }
+        }
+
+        [sOwner, sRepo, sBranch, sPath, sToken].forEach(function (node) {
+          node.addEventListener("input", function () {
+            saveSettings();
+            updateConfigUI();
+            render();
+          });
+        });
+
+        document.getElementById("clearSettingsBtn").addEventListener("click", function () {
+          try { localStorage.removeItem(SETTINGS_KEY); } catch (e) { /* negeren */ }
+          sToken.value = "";
+          var derived = deriveFromUrl();
+          sOwner.value = derived ? derived.owner : "";
+          sRepo.value = derived ? derived.repo : "";
+          sBranch.value = "main";
+          sPath.value = "ideas.json";
+          derivedNote = !!derived;
+          updateConfigUI();
+          render();
+          setStatus("Instellingen en token zijn uit deze browser verwijderd.", "");
+        });
+
+        /* ---------- concept (niet-gepubliceerde wijzigingen) ---------- */
+
+        function saveDraft() {
+          draftActive = pendingOps.length > 0;
+          try {
+            if (draftActive) {
+              localStorage.setItem(DRAFT_KEY, JSON.stringify({ ideas: ideas, pendingOps: pendingOps }));
+            } else {
+              localStorage.removeItem(DRAFT_KEY);
+            }
+          } catch (e) { /* concept blijft dan alleen in deze sessie */ }
+        }
+
+        function loadDraft() {
+          try {
+            var raw = localStorage.getItem(DRAFT_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              // oude vorm: alleen een lijst
+              return { ideas: normalize(parsed), pendingOps: [{ type: "replace" }] };
+            }
+            if (parsed && Array.isArray(parsed.ideas)) {
+              return {
+                ideas: normalize(parsed.ideas),
+                pendingOps: Array.isArray(parsed.pendingOps) && parsed.pendingOps.length
+                  ? parsed.pendingOps
+                  : [{ type: "replace" }]
+              };
+            }
+          } catch (e) { /* onleesbaar concept negeren */ }
+          return null;
+        }
+
+        /* ---------- statusmeldingen ---------- */
+
+        function setStatus(message, kind) {
+          statusEl.textContent = message || "";
+          statusEl.className = "status" + (message ? " show" : "") + (kind ? " " + kind : "");
+        }
+
+        function showError(msg) {
+          formError.textContent = msg;
+          formError.classList.toggle("show", !!msg);
+        }
+
+        /* ---------- tonen ---------- */
+
+        function render() {
+          var q = searchEl.value.trim().toLowerCase();
+          var cat = filterCategoryEl.value;
+          var status = filterStatusEl.value;
+
+          var visible = sorted(ideas).filter(function (idea) {
+            if (cat && idea.category !== cat) return false;
+            if (status && idea.status !== status) return false;
+            if (q) {
+              var hay = (idea.title + " " + idea.notes + " " + idea.category + " " + idea.status).toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          });
+
+          var pinnedCount = ideas.filter(function (i) { return i.pinned; }).length;
+          countEl.textContent = ideas.length === 0
+            ? "Nog geen ideeën gepubliceerd."
+            : ideas.length + (ideas.length === 1 ? " idee" : " ideeën") +
+              (pinnedCount ? " · " + pinnedCount + " vastgepind" : "") +
+              (visible.length !== ideas.length ? " · " + visible.length + " zichtbaar met deze filters" : "");
+
+          bannerEl.classList.toggle("show", draftActive);
+          listEl.textContent = "";
+
+          if (visible.length === 0) {
+            var empty = el("div", "empty");
+            empty.appendChild(el("div", "mark", "✦"));
+            if (ideas.length === 0) {
+              empty.appendChild(el("h2", null, "Nog geen ideeën"));
+              empty.appendChild(el("p", null, "Hier verschijnen binnenkort de eerste ideeën voor creatieve projecten en onderwijsposts."));
+            } else {
+              empty.appendChild(el("h2", null, "Niets gevonden"));
+              empty.appendChild(el("p", null, "Geen ideeën passen bij deze zoekopdracht of filters. Pas ze aan om meer te zien."));
+            }
+            listEl.appendChild(empty);
+            return;
+          }
+
+          var canEdit = beheerOn && isConfigured() && !publishing;
+          var grid = el("div", "grid");
+          visible.forEach(function (idea) {
+            var card = el("article", "card" + (idea.status === "Gearchiveerd" ? " archived" : ""));
+
+            var meta = el("div", "meta");
+            if (idea.pinned) meta.appendChild(el("span", "tag pin", "📌 Vastgepind"));
+            meta.appendChild(el("span", "tag", idea.category));
+            meta.appendChild(el("span", "tag status", idea.status));
+            card.appendChild(meta);
+
+            card.appendChild(el("h2", null, idea.title));
+            if (idea.notes.trim()) card.appendChild(el("p", "notes", idea.notes));
+
+            var foot = el("div", "foot");
+            foot.appendChild(el("span", "date", formatDate(idea.created)));
+            if (idea.link) {
+              var a = el("a", "link", "Bekijk link ↗");
+              a.href = idea.link;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              foot.appendChild(a);
+            }
+            card.appendChild(foot);
+
+            if (canEdit) {
+              var actions = el("div", "actions");
+              var editBtn = el("button", "btn-small", "Bewerken");
+              editBtn.type = "button";
+              editBtn.addEventListener("click", function () { startEdit(idea.id); });
+              actions.appendChild(editBtn);
+
+              if (confirmingDeleteId === idea.id) {
+                var confirmBtn = el("button", "btn-small btn-danger", "Zeker verwijderen en publiceren?");
+                confirmBtn.type = "button";
+                confirmBtn.addEventListener("click", function () { deleteIdea(idea.id); });
+                actions.appendChild(confirmBtn);
+                var keepBtn = el("button", "btn-small", "Behouden");
+                keepBtn.type = "button";
+                keepBtn.addEventListener("click", function () {
+                  confirmingDeleteId = null;
+                  render();
+                });
+                actions.appendChild(keepBtn);
+              } else {
+                var delBtn = el("button", "btn-small btn-danger", "Verwijderen");
+                delBtn.type = "button";
+                delBtn.addEventListener("click", function () {
+                  confirmingDeleteId = idea.id;
+                  render();
+                });
+                actions.appendChild(delBtn);
+              }
+              card.appendChild(actions);
+            }
+
+            grid.appendChild(card);
+          });
+          listEl.appendChild(grid);
+        }
+
+        /* ---------- formulier ---------- */
+
+        function resetForm() {
+          editingId = null;
+          form.reset();
+          fCategory.value = "Creatief project";
+          fStatus.value = "Idee";
+          saveBtn.textContent = "Idee toevoegen en publiceren";
+          cancelEditBtn.hidden = true;
+          editingNote.textContent = "";
+          editingNote.classList.remove("show");
+          showError("");
+        }
+
+        function startEdit(id) {
+          var idea = ideas.filter(function (i) { return i.id === id; })[0];
+          if (!idea) return;
+          editingId = id;
+          confirmingDeleteId = null;
+          fTitle.value = idea.title;
+          fNotes.value = idea.notes;
+          fCategory.value = idea.category;
+          fStatus.value = idea.status;
+          fLink.value = idea.link;
+          fPinned.checked = idea.pinned;
+          saveBtn.textContent = "Wijzigingen bewaren en publiceren";
+          cancelEditBtn.hidden = false;
+          editingNote.textContent = "Je bewerkt: " + idea.title;
+          editingNote.classList.add("show");
+          showError("");
+          beheerEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          fTitle.focus();
+          render();
+        }
+
+        function applyOp(list, op) {
+          if (op.type === "replace") return ideas.slice();
+          if (op.type === "delete") {
+            return list.filter(function (i) { return i.id !== op.id; });
+          }
+          // add of edit: vervang als het id al bestaat, voeg anders toe
+          var found = false;
+          var next = list.map(function (i) {
+            if (i.id === op.idea.id) { found = true; return op.idea; }
+            return i;
+          });
+          if (!found) next.push(op.idea);
+          return next;
+        }
+
+        function queueChange(op, nextIdeas) {
+          ideas = nextIdeas;
+          pendingOps.push(op);
+          confirmingDeleteId = null;
+          saveDraft();
+          render();
+          publish();
+        }
+
+        function deleteIdea(id) {
+          queueChange(
+            { type: "delete", id: id },
+            ideas.filter(function (i) { return i.id !== id; })
+          );
+          if (editingId === id) resetForm();
+        }
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!isConfigured()) {
+            showError("Vul eerst je GitHub-instellingen en token in, dan kan de pagina automatisch publiceren.");
+            return;
+          }
+          var title = fTitle.value.trim();
+          if (!title) {
+            showError("Geef het idee eerst een titel.");
+            fTitle.focus();
+            return;
+          }
+          var rawLink = fLink.value.trim();
+          var link = cleanLink(rawLink);
+          if (rawLink && !link) {
+            showError("Die link lijkt niet te kloppen. Gebruik een volledige link die begint met https://");
+            fLink.focus();
+            return;
+          }
+          showError("");
+
+          var existing = editingId
+            ? ideas.filter(function (i) { return i.id === editingId; })[0]
+            : null;
+          var idea = {
+            id: existing ? existing.id
+              : "idee-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
+            title: title,
+            notes: fNotes.value.trim(),
+            category: fCategory.value,
+            status: fStatus.value,
+            link: link,
+            pinned: fPinned.checked,
+            created: existing ? existing.created : new Date().toISOString().slice(0, 10)
+          };
+
+          var nextIdeas = applyOp(ideas, { type: existing ? "edit" : "add", idea: idea });
+          resetForm();
+          queueChange({ type: existing ? "edit" : "add", idea: idea }, nextIdeas);
+        });
+
+        cancelEditBtn.addEventListener("click", function () {
+          resetForm();
+          render();
+        });
+
+        /* ---------- publiceren via de GitHub Contents API ---------- */
+
+        function encodeBase64Utf8(text) {
+          var bytes = new TextEncoder().encode(text);
+          var binary = "";
+          var chunk = 0x8000;
+          for (var i = 0; i < bytes.length; i += chunk) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+          }
+          return btoa(binary);
+        }
+
+        function decodeBase64Utf8(base64) {
+          var binary = atob(base64.replace(/\s/g, ""));
+          var bytes = new Uint8Array(binary.length);
+          for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          return new TextDecoder("utf-8").decode(bytes);
+        }
+
+        function apiUrl(s) {
+          var path = s.path.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
+          return "https://api.github.com/repos/" + encodeURIComponent(s.owner) + "/" +
+            encodeURIComponent(s.repo) + "/contents/" + path;
+        }
+
+        function apiHeaders(s) {
+          return {
+            "Authorization": "Bearer " + s.token,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"
+          };
+        }
+
+        function friendlyError(status, s) {
+          if (status === 401) {
+            return "Publiceren mislukt: het token wordt niet aanvaard. Controleer of je het volledig en juist hebt geplakt, en of het niet verlopen is.";
+          }
+          if (status === 403) {
+            return "Publiceren mislukt: geen toestemming. Geef het token toegang tot de repo " + s.owner + "/" + s.repo + " met Contents: Read and write.";
+          }
+          if (status === 404) {
+            return "Publiceren mislukt: repo, branch of pad niet gevonden — of het token heeft geen toegang tot deze repo. Controleer owner, repo-naam, branch (" + s.branch + ") en pad (" + s.path + ").";
+          }
+          if (status === 409 || status === 422) {
+            return "Publiceren mislukt: het bestand in GitHub is intussen veranderd. Klik op “Opnieuw publiceren” om het met de actuele versie te proberen.";
+          }
+          return "Publiceren mislukt (GitHub gaf fout " + status + "). Je wijziging staat nog veilig in deze browser; probeer het zo opnieuw.";
+        }
+
+        function commitMessage() {
+          var last = pendingOps[pendingOps.length - 1];
+          if (!last) return "Ideeën bijgewerkt via ideeënpagina";
+          if (last.type === "add") return "Idee toegevoegd: " + last.idea.title;
+          if (last.type === "edit") return "Idee bijgewerkt: " + last.idea.title;
+          if (last.type === "delete") return "Idee verwijderd via ideeënpagina";
+          return "Ideeën bijgewerkt via ideeënpagina";
+        }
+
+        function publish() {
+          if (publishing || pendingOps.length === 0) return;
+          if (!isConfigured()) {
+            setStatus("Nog niet gepubliceerd: vul eerst je GitHub-instellingen en token in.", "error");
+            return;
+          }
+          var s = settings();
+          publishing = true;
+          updateConfigUI();
+          render();
+          setStatus("Bezig met publiceren…", "");
+
+          var url = apiUrl(s);
+          var sha = null;
+
+          fetch(url + "?ref=" + encodeURIComponent(s.branch), { headers: apiHeaders(s), cache: "no-store" })
+            .then(function (res) {
+              if (res.status === 404) {
+                // Bestand bestaat nog niet: het wordt bij het schrijven aangemaakt.
+                return { current: [], sha: null };
+              }
+              if (!res.ok) throw { status: res.status };
+              return res.json().then(function (data) {
+                if (Array.isArray(data) || !data || typeof data.content !== "string") {
+                  throw { custom: true, message: "Publiceren mislukt: het pad " + s.path + " verwijst niet naar een bestand. Controleer het pad in de instellingen." };
+                }
+                var current = [];
+                try {
+                  current = normalize(JSON.parse(decodeBase64Utf8(data.content)));
+                } catch (e) {
+                  throw { custom: true, message: "Publiceren mislukt: de huidige " + s.path + " in GitHub is geen geldige JSON-lijst. Herstel het bestand eerst in GitHub." };
+                }
+                return { current: current, sha: data.sha };
+              });
+            })
+            .then(function (fetched) {
+              sha = fetched.sha;
+              var finalList = fetched.current;
+              pendingOps.forEach(function (op) { finalList = applyOp(finalList, op); });
+              finalList = sorted(finalList);
+
+              var body = {
+                message: commitMessage(),
+                content: encodeBase64Utf8(JSON.stringify(finalList, null, 2) + "\n"),
+                branch: s.branch
+              };
+              if (sha) body.sha = sha;
+
+              return fetch(url, {
+                method: "PUT",
+                headers: apiHeaders(s),
+                body: JSON.stringify(body)
+              }).then(function (res) {
+                if (!res.ok) throw { status: res.status };
+                return finalList;
+              });
+            })
+            .then(function (finalList) {
+              ideas = finalList;
+              published = finalList.slice();
+              pendingOps = [];
+              saveDraft();
+              setStatus("Gepubliceerd — iedereen ziet het nu.", "ok");
+            })
+            .catch(function (err) {
+              if (err && err.custom && err.message) {
+                setStatus(err.message, "error");
+              } else if (err && err.status) {
+                setStatus(friendlyError(err.status, s), "error");
+              } else {
+                setStatus("Publiceren mislukt: geen verbinding met GitHub. Je wijziging staat nog veilig in deze browser; probeer het zo opnieuw.", "error");
+              }
+              saveDraft();
+            })
+            .then(function () {
+              publishing = false;
+              updateConfigUI();
+              render();
+            });
+        }
+
+        retryBtn.addEventListener("click", publish);
+
+        document.getElementById("revertBtn").addEventListener("click", function () {
+          pendingOps = [];
+          ideas = published.slice();
+          confirmingDeleteId = null;
+          saveDraft();
+          resetForm();
+          setStatus("", "");
+          render();
+        });
+
+        /* ---------- reserveoptie: downloaden ---------- */
+
+        document.getElementById("downloadBtn").addEventListener("click", function () {
+          var data = sorted(ideas).map(function (idea) {
+            return {
+              id: idea.id,
+              title: idea.title,
+              notes: idea.notes,
+              category: idea.category,
+              status: idea.status,
+              link: idea.link,
+              pinned: idea.pinned,
+              created: idea.created
+            };
+          });
+          var blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "ideas.json";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+
+        /* ---------- beheer aan/uit, zoeken en filters ---------- */
+
+        beheerToggle.addEventListener("click", function () {
+          beheerOn = !beheerOn;
+          beheerEl.classList.toggle("show", beheerOn);
+          beheerToggle.setAttribute("aria-expanded", beheerOn ? "true" : "false");
+          beheerToggle.textContent = beheerOn ? "Beheer sluiten" : "Beheer";
+          if (!beheerOn) {
+            confirmingDeleteId = null;
+            resetForm();
+          }
+          render();
+          if (beheerOn) beheerEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        [searchEl, filterCategoryEl, filterStatusEl].forEach(function (node) {
+          node.addEventListener("input", render);
+          node.addEventListener("change", render);
+        });
+
+        /* ---------- opstarten ---------- */
+
+        loadSettings();
+
+        function init() {
+          var draft = loadDraft();
+          if (draft && draft.pendingOps.length) {
+            ideas = draft.ideas;
+            pendingOps = draft.pendingOps;
+            draftActive = true;
+          } else {
+            ideas = published.slice();
+          }
+          render();
+        }
+
+        // Gepubliceerde ideeën inladen. Lukt dat niet (bestand ontbreekt nog),
+        // dan tonen we rustig de lege staat in plaats van een fout.
+        fetch("ideas.json", { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("ideas.json niet gevonden");
+            return res.json();
+          })
+          .then(function (data) {
+            published = normalize(data);
+            init();
+          })
+          .catch(function () {
+            published = [];
+            init();
+          });
+      })();
+    </script>
+  </body>
+</html>

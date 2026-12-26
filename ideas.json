@@ -14,7 +14,7 @@
         "created": "2026-12-23",
         "id": "leerlingwerk-in-de-kijker",
         "link": "",
-        "notes": "Een vaste, korte vorm om leerlingwerk zoals Mansurs landschapsgenerator te tonen: eerst het resultaat, dan \u00e9\u00e9n vraag aan de kijker.",
+        "notes": "Een vaste, korte vorm om leerlingwerk zoals Mansurs landschapsgenerator te tonen: eerst het resultaat, dan één vraag aan de kijker.",
         "pinned": false,
         "status": "Idee",
         "title": "Leerlingwerk in de kijker"
@@ -24,9 +24,19 @@
         "created": "2026-12-23",
         "id": "tksynth-winterkaart",
         "link": "",
-        "notes": "De cardio\u00efde als kerstbeeld, met \u00e9\u00e9n druk op START als enige instructie. Geen uitleg vooraf.",
+        "notes": "De cardioïde als kerstbeeld, met één druk op START als enige instructie. Geen uitleg vooraf.",
         "pinned": false,
         "status": "Idee",
         "title": "TKsynth-winterkaart"
+    },
+    {
+        "category": "Onderwijspost",
+        "created": "2026-12-26",
+        "id": "100-reconstructies-een-aanname",
+        "link": "",
+        "notes": "Na het raster van 100 reconstructies van een wazige foto (24 december): het zijn geen 100 mogelijkheden, maar 100 keer dezelfde aanname, telkens een beetje anders aangekleed. De AI vult wat ontbreekt aan met het meest waarschijnlijke gezicht — en hoe scherper het resultaat eruitziet, hoe minder je ziet hoeveel ervan verzonnen is. Welke is de echte? Mogelijk geen enkele.",
+        "pinned": false,
+        "status": "Idee",
+        "title": "100 reconstructies, één aanname"
     }
 ]
